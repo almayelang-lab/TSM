@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1440" />
+  <title>Teman Sharingmu — Landing (Figma)</title>
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">TSM</div>
+        <div class="site-name">@temansharingmu.id</div>
+      </div>
+      <nav class="nav">
+        <a href="#join">Join Us!</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="carousel-wrapper">
+
+  <!-- tombol prev -->
+      <button class="nav-btn prev-btn">❮</button>
+
+      <div class="carousel" id="carousel">
+        <div class="slide card large active"></div>
+        <div class="slide card large active"></div>
+        <div class="slide card large active"></div>
+      </div>
+
+  <!-- tombol next -->
+      <button class="nav-btn next-btn">❯</button>
+      </div>
+
+      <div class="slider-dots" id="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+    </section>
+
+    <main class="content">
+      <h2 class="section-title">Meet The Members</h2>
+
+      <div class="members-row">
+        <div class="member small card"></div>
+        <div class="member small card"></div>
+        <div class="member small card"></div>
+        <div class="member small card"></div>
+        <div class="member small card"></div>
+        <div class="member small card"></div>
+        <div class="member small card"></div>
+        <div class="member small card"></div>
+      </div>
+
+      <div class="two-cols">
+        <div class="col card events">
+          <h3>Events</h3>
+          <div class="box-line"></div>
+        </div>
+        <div class="col card support">
+          <h3>Support Us</h3>
+          <div class="box-line"></div>
+        </div>
+      </div>
+
+      <section id="about" class="about card">
+        <h2>About Us</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent id ultrices velit, ac hendrerit lectus. Fusce hendrerit nec mi sit amet vestibulum.</p>
+        <p>Vivamus eget commodo orci. In nisi augue, efficitur blandit neque non, tristique pretium nulla. Aenean vitae sollicitudin libero. Cras luctus erat nisl, vel lobortis quam finibus fringilla.</p>
+
+        <div class="cta-wrap">
+          <a id="join" class="btn-join" href="#join">Join Us</a>
+        </div>
+      </section>
+
+      <div class="footer-ig">@temansharingmu.id</div>
+    </main>
+
+    <footer class="site-footer">
+      <div>© Teman Sharingmu</div>
+      
+    </footer>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const carousel = document.getElementById('carousel');
+
+    function updateCarousel() {
+      carousel.style.transform = `translateX(-${current * 100}%)`;
+    
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+    
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      current = (current - 1 + slides.length) % slides.length;
+      updateCarousel();
+    }
+
+// tombol event
+    document.querySelector('.next-btn').addEventListener('click', nextSlide);
+    document.querySelector('.prev-btn').addEventListener('click', prevSlide);
+
+// dot event
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        current = i;
+        updateCarousel();
+      });
+  });
+
+// auto slide
+    setInterval(nextSlide, 4500);
+</script>
+</body>
+</html>
